@@ -1,0 +1,8 @@
+# Andre Aguirre
+
+> Projects by Andre Aguirre, San Antonio, Texas.
+
+## Projects
+
+- [Astra3](https://andre-aguirre.github.io/Astra3/llms.txt): free, open-source desktop software for reproducible protein structure analysis and comparison
+- [Project BloodLine](https://andre-aguirre.github.io/project-bloodline/llms.txt): free STOP THE BLEED® bleeding control training in English and Spanish that comes to groups around San Antonio
