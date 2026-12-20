@@ -1,0 +1,9 @@
+---
+// ORCID asks that the iD be shown as the full https URL beside the iD icon.
+import Icon from './Icon.astro';
+import { orcid } from '../data/site';
+---
+<a class="orcid-id" href={orcid.url} rel="me noopener" aria-label={`ORCID iD ${orcid.handle}`}>
+  <Icon name="orcid" />
+  <span>{orcid.url}</span>
+</a>

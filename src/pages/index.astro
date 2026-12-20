@@ -1,0 +1,343 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Authors from '../components/Authors.astro';
+import Icon from '../components/Icon.astro';
+import OrcidId from '../components/OrcidId.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import portrait from '../assets/photos/andre-aguirre.jpg';
+import { person, interests, cv } from '../data/site';
+import { groups } from '../data/research';
+import { meetings } from '../data/presentations';
+import { publications, statusLabel } from '../data/publications';
+import { news } from '../data/news';
+import { honors } from '../data/honors';
+
+const description =
+  'Andre Aguirre is a Biology and Neuroscience undergraduate at UT San Antonio developing TLR4-targeted PET probes for neuroinflammation in Alzheimer’s disease.';
+
+const current = groups.flatMap((g) => g.projects.map((p) => ({ ...p, lab: g.lab, institution: g.institution })))
+  .filter((p) => ['tlr4-md2-structure', 'tlr4-aptamer-probes', 'tlr4-review', 'shmt2-sdr'].includes(p.id));
+
+// Selected presentations: first-authored work at the largest meetings.
+const pick = [
+  ['AAIC 2026', 'In Silico Structural Insights'],
+  ['WMIC 2026', 'TLR4 Targeting Probe Design'],
+  ['NIH Summer Poster Day', 'Serine Hydroxymethyltransferase-2'],
+  ['TARCC 2026', 'Deciphering the Role'],
+];
+const selected = pick.map(([m, t]) => {
+  const meeting = meetings.find((x) => x.short === m || x.name === m)!;
+  const item = meeting.items.find((i) => i.title.includes(t))!;
+  return { meeting, item };
+});
+
+const written = publications.filter((p) => p.kind !== 'abstract');
+const topHonors = honors.slice(0, 4);
+---
+<Base
+  title="Andre Aguirre | Neuroscience and Molecular Imaging Research"
+  description={description}
+  ogType="profile"
+  schema={{ type: 'ProfilePage' }}
+>
+  <article class="title-page">
+    <header class="front">
+      <div class="front-text">
+        <div class="name-line">
+          <h1 class="name">Andre Aguirre</h1><span class="aff-marks" aria-hidden="true">1,2,3</span>
+        </div>
+        <ol class="affiliations">
+          <li><sup aria-hidden="true">1</sup>The University of Texas at San Antonio, San Antonio, TX</li>
+          <li><sup aria-hidden="true">2</sup>Research Imaging Institute, UT Health San Antonio, San Antonio, TX</li>
+          <li><sup aria-hidden="true">3</sup>Glenn Biggs Institute for Alzheimer’s and Neurodegenerative Diseases, UT Health San Antonio, San Antonio, TX</li>
+        </ol>
+        <p class="correspondence">
+          <OrcidId />
+          <span class="corr"><span class="corr-label">Correspondence</span> <a href={`mailto:${person.email}`}>{person.email}</a></span>
+        </p>
+      </div>
+      <figure class="portrait">
+        <Image
+          src={portrait}
+          alt="Portrait of Andre Aguirre"
+          widths={[240, 360, 480, 600]}
+          sizes="(min-width: 52rem) 15rem, 7.5rem"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </header>
+
+    <section class="abstract" aria-labelledby="summary">
+      <p>
+        <strong class="run-in" id="summary">Summary</strong>Andre Aguirre is an undergraduate researcher at The
+        University of Texas at San Antonio, where he is completing B.S. degrees in Biology and Neuroscience with a
+        pre-medical concentration. At UT Health San Antonio’s Research Imaging Institute and Glenn Biggs Institute
+        for Alzheimer’s and Neurodegenerative Diseases, he develops molecular imaging probes for Toll-like receptor 4
+        (TLR4), a receptor through which microglia respond to amyloid-β and tau, with the aim of measuring
+        neuroinflammation in Alzheimer’s disease by positron emission tomography (PET). The work spans structural
+        analysis of the TLR4/MD-2 complex, cell-based assays in reporter cells and microglia, and gallium-68
+        radiochemistry.
+      </p>
+      <p>
+        In 2026 he was an IRTA fellow in the NIH Summer Internship Program at the National Center for Advancing
+        Translational Sciences, where he developed a Structural Dynamic Response assay for the enzyme SHMT2. He is
+        the creator of <a href="/projects/#astra3">Astra3</a>, open-source software for reproducible protein
+        structure analysis, and the founder of <a href="/projects/#project-bloodline">Project BloodLine</a>, a San
+        Antonio nonprofit that teaches free Stop the Bleed classes in English and Spanish.
+      </p>
+      <p class="keywords">
+        <strong class="run-in">Keywords</strong>{interests.join('; ')}
+      </p>
+      <div class="front-actions">
+        <a class="button" href={cv.href} download="Andre-Aguirre-CV.pdf">
+          <Icon name="download" />Download CV <span class="button-note">PDF</span>
+        </a>
+        <a class="button quiet" href="/about/">Full biography</a>
+        <ProfileLinks />
+      </div>
+    </section>
+  </article>
+
+  <section class="section home-section" aria-labelledby="h-research">
+    <div class="section-head">
+      <h2 id="h-research">Research</h2>
+      <a class="more" href="/research/">All research</a>
+    </div>
+    <ul class="rows">
+      {current.map((p) => (
+        <li class="row">
+          <div class="row-date">{p.dates}</div>
+          <div class="row-body">
+            <h3 class="row-title"><a href={`/research/#${p.id}`}>{p.title}</a></h3>
+            <p class="row-org">{p.lab}, {p.institution} <span class="status">· {p.stage}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section home-section" aria-labelledby="h-pres">
+    <div class="section-head">
+      <h2 id="h-pres">Selected presentations</h2>
+      <a class="more" href="/presentations/">All presentations</a>
+    </div>
+    <ol class="rows">
+      {selected.map(({ meeting, item }) => (
+        <li class="row">
+          <div class="row-date">{meeting.short ?? meeting.name.replace('NIH Summer Poster Day', 'NIH Poster Day 2026')}</div>
+          <div class="row-body">
+            <Authors list={item.authors} />. <span class="cite-title">{item.title}.</span>{' '}
+            <span class="cite-venue">{meeting.name}, {meeting.location}, {meeting.date}.{item.id && ` ${item.format} #${item.id}.`}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section home-section" aria-labelledby="h-pubs">
+    <div class="section-head">
+      <h2 id="h-pubs">Manuscripts and software</h2>
+      <a class="more" href="/publications/">All publications</a>
+    </div>
+    <ol class="rows">
+      {written.map((p) => (
+        <li class="row">
+          <div class="row-date">{p.status === 'released' ? `Software, ${p.year}` : statusLabel[p.status]}</div>
+          <div class="row-body">
+            <Authors list={p.authors} />. <span class="cite-title">{p.title}.</span>{' '}
+            {p.venue && <span class="cite-venue">{p.venue}; {p.year}. </span>}
+            {p.doi && <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="home-pair">
+    <section class="section home-section" aria-labelledby="h-news">
+      <h2 id="h-news">Recent</h2>
+      <ul class="rows news">
+        {news.map((n) => (
+          <li class="row">
+            <div class="row-date">{n.date}</div>
+            <div class="row-body"><p>{n.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section home-section" aria-labelledby="h-honors">
+      <div class="section-head">
+        <h2 id="h-honors">Selected honors</h2>
+        <a class="more" href="/honors/">All honors</a>
+      </div>
+      <ul class="rows">
+        {topHonors.map((h) => (
+          <li class="row">
+            <div class="row-date">{h.date}</div>
+            <div class="row-body">
+              <p class="row-title">{h.title}</p>
+              <p class="row-org">{h.by}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .title-page {
+    max-width: 56rem;
+  }
+
+  .front {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .name-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.2rem;
+    margin-bottom: 1.25rem;
+    font-size: var(--step-4);
+  }
+
+  .name {
+    font-size: 1em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .aff-marks {
+    font-size: 0.32em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--eosin);
+    padding-top: 0.35em;
+    font-variant-numeric: lining-nums;
+  }
+
+  .affiliations {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .affiliations li {
+    position: relative;
+    padding-left: 0.85rem;
+  }
+
+  .affiliations sup {
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    color: var(--eosin);
+    font-size: 0.7em;
+    font-variant-numeric: lining-nums;
+  }
+
+  .correspondence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.5rem;
+    align-items: center;
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+  }
+
+  .corr-label {
+    color: var(--ink-3);
+    margin-right: 0.25rem;
+  }
+
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #111;
+  }
+
+  .abstract {
+    max-width: var(--measure);
+    padding-top: 1.75rem;
+  }
+
+  .abstract p {
+    margin-bottom: 0.9em;
+  }
+
+  .keywords {
+    color: var(--ink-2);
+  }
+
+  .keywords .run-in {
+    color: var(--ink);
+  }
+
+  .front-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .button-note {
+    font-weight: 400;
+    opacity: 0.75;
+    font-size: 0.8125rem;
+  }
+
+  .home-section {
+    max-width: 56rem;
+  }
+
+  .home-section .row-org {
+    margin: 0.125rem 0 0;
+  }
+
+  .home-section .row-body > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .news p {
+    margin: 0;
+  }
+
+  .home-pair {
+    max-width: 56rem;
+  }
+
+  @media (max-width: 52rem) {
+    .front {
+      grid-template-columns: minmax(0, 1fr) 7.5rem;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .front {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait {
+      order: -1;
+      width: 7.5rem;
+    }
+  }
+</style>

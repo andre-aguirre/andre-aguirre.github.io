@@ -1,0 +1,229 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import portrait from '../assets/photos/andre-aguirre.jpg';
+import posterPhoto from '../assets/photos/utsa-research-week-2026.jpg';
+import { interests } from '../data/site';
+import { education } from '../data/experience';
+
+const description =
+  'Biography of Andre Aguirre, a UTSA Biology and Neuroscience undergraduate researching TLR4-targeted molecular imaging of neuroinflammation in Alzheimer’s disease.';
+
+const trajectory = [
+  { date: '2024', text: 'High school research intern in the Kumarapperuma Lab at UT Health San Antonio through the NISD Summer Internship Program; designs and models a TLR4-targeted peptide PET probe.' },
+  { date: '2025', text: 'Enters The University of Texas at San Antonio with 66 dual-enrollment and AP credits. Returns to the Kumarapperuma Lab as an assistant researcher and begins its TLR4 project. Begins observing in neurology clinic. Founds Project BloodLine. Becomes a McNair Scholar.' },
+  { date: '2026', text: 'NIH Summer Internship Program (IRTA) fellow at NCATS. Presents at the Alzheimer’s Association International Conference and the World Molecular Imaging Congress. Releases Astra3. Joins the NSF S-STEM WSRTP, the Science Scholars Program and the Council on Undergraduate Research’s STR cohort.' },
+  { date: '2028', text: 'Expected completion of the B.S. in Biology and B.S. in Neuroscience.' },
+];
+
+const training = [
+  'Radiation safety and BSL-2 training; work in an FDA-regulated cGMP radiopharmaceutical facility.',
+  'Scientific communication and research policy training through the Council on Undergraduate Research’s Scholars Transforming Through Research program, ending with congressional meetings on Capitol Hill in March 2027.',
+  'Doctoral preparation through the Ronald E. McNair Postbaccalaureate Achievement Program.',
+  'Faculty mentorship in the College of Sciences Science Scholars Program (Research Careers, Graduate School and Scientific Communication group).',
+  'Certified Stop the Bleed instructor.',
+];
+---
+<Base title="About" description={description} schema={{ type: 'ProfilePage', breadcrumb: 'About' }} ogType="profile">
+  <div class="about">
+    <header class="page-head">
+      <h1>About Andre Aguirre</h1>
+      <p class="lede">Undergraduate researcher in neuroscience and molecular imaging at The University of Texas at San Antonio and UT Health San Antonio.</p>
+    </header>
+
+    <div class="bio-grid">
+      <div class="column bio">
+        <h2 class="visually-hidden">Biography</h2>
+        <p>
+          Andre Aguirre is an undergraduate researcher at The University of Texas at San Antonio (UTSA), where he is
+          completing a B.S. in Biology with a pre-medical concentration and a B.S. in Neuroscience, expected in May
+          2028. His research concerns neuroinflammation in Alzheimer’s disease and how it might be measured in living
+          patients with positron emission tomography (PET).
+        </p>
+        <p>
+          Since June 2025 he has been an assistant researcher in the laboratory of Sidath C. Kumarapperuma, PhD, MBA,
+          at UT Health San Antonio’s Research Imaging Institute and Glenn Biggs Institute for Alzheimer’s and
+          Neurodegenerative Diseases. He first worked in the lab in 2024 as a high school intern, when he proposed and
+          modeled a peptide probe for Toll-like receptor 4 (TLR4), and on his return he initiated the lab’s TLR4
+          project. His work there runs from structural analysis of the TLR4/MD-2 complex, through cell-based
+          studies of surface TLR4 in reporter cells and microglia, to gallium-68 radiolabeling of a TLR4-binding
+          aptamer in the institute’s cGMP radiopharmaceutical facility. He presented this work at the Alzheimer’s
+          Association International Conference in London and the World Molecular Imaging Congress in 2026.
+        </p>
+        <p>
+          In the summer of 2026 he was an IRTA fellow in the NIH Summer Internship Program at the National Center for
+          Advancing Translational Sciences, in the laboratory of James Inglese, PhD, where he developed a Structural
+          Dynamic Response assay for the enzyme SHMT2. Software he wrote there to assist with protein-tag placement
+          became <a href="/projects/#astra3">Astra3</a>, an
+          open-source toolkit for reproducible protein structure analysis that he continues to develop.
+        </p>
+        <p>
+          Alongside the laboratory, he observes in the neurology clinic of Eithan Kotkowski, MD/PhD, where he helps
+          administer the Montreal Cognitive Assessment, observes consultations conducted in Spanish, and analyzes
+          de-identified records to find older adults at risk of cognitive decline before diagnosis. He founded
+          <a href="/projects/#project-bloodline">Project BloodLine</a>, a nonprofit that teaches free Stop the Bleed
+          classes in English and Spanish, and he is a McNair Scholar and a member of the Council on Undergraduate
+          Research’s Scholars Transforming Through Research cohort.
+        </p>
+        <p>
+          He intends to pursue MD/PhD training, with the aim of bringing PET probes for neuroinflammation to
+          first-in-human studies while caring for patients as a neurologist.
+        </p>
+        <ProfileLinks class="bio-links" />
+      </div>
+
+      <aside class="bio-aside">
+        <figure>
+          <Image src={portrait} alt="Portrait of Andre Aguirre" widths={[320, 480, 640]} sizes="(min-width: 60rem) 16rem, 12rem" />
+        </figure>
+        <dl class="facts">
+          <dt>Based in</dt><dd>San Antonio, Texas</dd>
+          <dt>Languages</dt><dd>English, Spanish</dd>
+          <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0002-7238-4878">0009-0002-7238-4878</a></dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="section" aria-labelledby="h-edu">
+      <h2 id="h-edu">Academic background</h2>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-date">{education.expected}</div>
+          <div class="row-body">
+            <h3 class="row-title">{education.school}</h3>
+            <p class="row-org">{education.degrees}. GPA {education.gpa}. {education.credits}.</p>
+            <p class="meta">Selected coursework: {education.coursework.join('; ')}.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="h-int">
+      <h2 id="h-int">Research interests</h2>
+      <div class="column">
+        <p>
+          His interests sit where experimental neuroscience, molecular imaging and clinical medicine meet: how the
+          brain’s innate immune system takes part in Alzheimer’s disease, and how that activity could be measured
+          in patients and used to decide who should receive which treatment, and when.
+        </p>
+        <ul class="interest-list">
+          {interests.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-traj">
+      <h2 id="h-traj">Trajectory</h2>
+      <ul class="rows">
+        {trajectory.map((t) => (
+          <li class="row">
+            <div class="row-date">{t.date}</div>
+            <div class="row-body"><p>{t.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="h-dev">
+      <h2 id="h-dev">Professional development</h2>
+      <div class="column">
+        <ul class="plain-list">
+          {training.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <figure class="section wide-figure">
+      <Image
+        src={posterPhoto}
+        alt="Andre Aguirre beside the poster “Deciphering the Role of TLR4 in Alzheimer’s Disease Through Novel TLR4-Targeted Imaging Probes” at UTSA Undergraduate Research Week"
+        widths={[640, 960, 1206]}
+        sizes="(min-width: 60rem) 42rem, 100vw"
+      />
+      <figcaption><b>UTSA Undergraduate Research Week, April 2026.</b> Poster #29, which received an Honorable Mention.</figcaption>
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .about {
+    max-width: 58rem;
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) 16rem;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .bio p:first-of-type::first-line {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.02em;
+  }
+
+  .bio-links {
+    margin-top: 1.5rem;
+  }
+
+  .bio-aside figure {
+    margin-bottom: 1.25rem;
+  }
+
+  .bio-aside .facts {
+    font-size: 0.9375rem;
+  }
+
+  .row-org,
+  .row-body p {
+    margin: 0.125rem 0 0;
+  }
+
+  .interest-list {
+    columns: 2;
+    column-gap: 2rem;
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .interest-list li,
+  .plain-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .plain-list {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .wide-figure {
+    max-width: var(--measure);
+  }
+
+  @media (max-width: 52rem) {
+    .bio-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .bio-aside {
+      order: -1;
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .bio-aside figure {
+      width: 7.5rem;
+      flex: none;
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .interest-list {
+      columns: 1;
+    }
+  }
+</style>

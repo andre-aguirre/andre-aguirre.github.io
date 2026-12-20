@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { profiles } from '../data/site';
+const icon = { ORCID: 'orcid', LinkedIn: 'linkedin', GitHub: 'github' } as const;
+interface Props {
+  class?: string;
+}
+---
+<ul class:list={['profile-links', Astro.props.class]}>
+  {profiles.map((p) => (
+    <li>
+      <a href={p.url} rel="me noopener">
+        <Icon name={icon[p.label as keyof typeof icon]} />
+        {p.label}
+      </a>
+    </li>
+  ))}
+</ul>

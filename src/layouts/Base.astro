@@ -1,0 +1,123 @@
+---
+import '@fontsource-variable/stix-two-text/wght.css';
+import '@fontsource-variable/stix-two-text/wght-italic.css';
+import '../styles/global.css';
+import stixLatin from '@fontsource-variable/stix-two-text/files/stix-two-text-latin-wght-normal.woff2?url';
+import { SITE_URL, person, profiles, nav, orcid } from '../data/site';
+import { pageGraph, type PageSchemaInput } from '../lib/schema';
+import OrcidId from '../components/OrcidId.astro';
+
+interface Props {
+  title: string; // page title, without the name
+  description: string;
+  schema?: Omit<PageSchemaInput, 'path' | 'title' | 'description'>;
+  ogType?: 'website' | 'profile';
+  noindex?: boolean;
+}
+
+const { title, description, schema = {}, ogType = 'website', noindex = false } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isHome = path === '/';
+const fullTitle = isHome ? title : `${title} | ${person.name}`;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = `${SITE_URL}/og-image.jpg`;
+const jsonld = pageGraph({ path, title: fullTitle, description, ...schema });
+const current = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fcfcfd" />
+    <link rel="preload" href={stixLatin} as="font" type="font/woff2" crossorigin />
+
+    {profiles.map((p) => <link rel="me" href={p.url} />)}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Portrait of ${person.name}`} />
+    <meta property="og:locale" content="en_US" />
+    {ogType === 'profile' && <meta property="profile:first_name" content={person.givenName} />}
+    {ogType === 'profile' && <meta property="profile:last_name" content={person.familyName} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-current={isHome ? 'page' : undefined}>{person.name}</a>
+        <details class="nav-toggle">
+          <summary aria-label="Menu">Menu</summary>
+        </details>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row">
+          <span class="footer-name">{person.name}</span>
+          <OrcidId />
+        </div>
+        <div class="footer-row">
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          {profiles.filter((p) => p !== orcid).map((p) => <a href={p.url} rel="me noopener">{p.label}</a>)}
+          <a href="/cv/">Curriculum vitae</a>
+        </div>
+        <div class="footer-row">
+          <span>San Antonio, Texas. Updated December 2026.</span>
+          <a href="/accessibility/">Accessibility</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      // Escape closes the mobile menu and returns focus to its button.
+      (function () {
+        var d = document.querySelector('.nav-toggle');
+        if (!d) return;
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+# Source materials (CV drafts, transcripts, letters, IDs). Never commit.
+_private/
+
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Design tooling notes (kept local)
+PRODUCT.md
+DESIGN.md
+.impeccable/
+.claude/

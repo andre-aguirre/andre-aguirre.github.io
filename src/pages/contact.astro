@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { person, profiles, cv } from '../data/site';
+
+const description = 'Contact Andre Aguirre by email, and find his ORCID, LinkedIn and GitHub profiles.';
+const icon = { ORCID: 'orcid', LinkedIn: 'linkedin', GitHub: 'github' } as const;
+---
+<Base title="Contact" description={description} schema={{ type: 'ContactPage', breadcrumb: 'Contact' }}>
+  <header class="page-head">
+    <h1>Contact</h1>
+    <p class="lede">Email is the best way to reach Andre Aguirre. Use the research address for research and collaboration, the UTSA address for university matters, and the personal address for anything else.</p>
+  </header>
+
+  <div class="contact column">
+    <dl class="facts contact-facts">
+      <dt>Research</dt>
+      <dd><a href={`mailto:${person.emails.research}`}>{person.emails.research}</a></dd>
+      <dt>UTSA</dt>
+      <dd><a href={`mailto:${person.emails.utsa}`}>{person.emails.utsa}</a></dd>
+      <dt>Personal</dt>
+      <dd><a href={`mailto:${person.emails.personal}`}>{person.emails.personal}</a></dd>
+      <dt>Location</dt>
+      <dd>{person.location}</dd>
+      <dt>Institution</dt>
+      <dd>The University of Texas at San Antonio; Research Imaging Institute, UT Health San Antonio</dd>
+      <dt>Curriculum vitae</dt>
+      <dd><a href={cv.href} download="Andre-Aguirre-CV.pdf">PDF, updated {cv.updated}</a> or <a href="/cv/">read online</a></dd>
+    </dl>
+
+    <h2 class="profiles-head">Profiles</h2>
+    <ul class="profile-table">
+      {profiles.map((p) => (
+        <li>
+          <a href={p.url} rel="me noopener">
+            <Icon name={icon[p.label as keyof typeof icon]} />
+            <span class="p-label">{p.label}</span>
+            <span class="p-handle">{p.handle}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="meta note">
+      For Stop the Bleed classes, use the <a href="https://andre-aguirre.github.io/project-bloodline/">Project BloodLine</a>
+      site. For Astra3 questions and bug reports, open an issue on <a href="https://github.com/andre-aguirre/Astra3">GitHub</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .contact-facts {
+    font-size: var(--step-0);
+    gap: 0.75rem 2rem;
+  }
+
+  .profiles-head {
+    font-size: var(--step-1);
+    margin: 3rem 0 0.75rem;
+  }
+
+  .profile-table {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile-table li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .profile-table li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .profile-table a {
+    display: grid;
+    grid-template-columns: 1.25rem 6rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.875rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .profile-table a:hover {
+    background: var(--wash);
+    color: var(--hema);
+  }
+
+  .profile-table svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--ink-2);
+  }
+
+  .p-label {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+  }
+
+  .p-handle {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums lining-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .note {
+    margin-top: 2rem;
+  }
+</style>

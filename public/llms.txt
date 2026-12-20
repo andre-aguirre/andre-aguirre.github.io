@@ -1,0 +1,19 @@
+# Andre Aguirre
+
+> Andre Aguirre is an undergraduate researcher in Biology and Neuroscience at The University of Texas at San Antonio. At UT Health San Antonio's Research Imaging Institute and Glenn Biggs Institute for Alzheimer's and Neurodegenerative Diseases he develops TLR4-targeted molecular imaging (PET) probes for neuroinflammation in Alzheimer's disease. ORCID: https://orcid.org/0009-0002-7238-4878
+
+## Pages
+
+- [About](https://andre-aguirre.github.io/about/): biography, academic background and research interests
+- [Research](https://andre-aguirre.github.io/research/): projects by institution, with completed, ongoing and planned work
+- [Publications](https://andre-aguirre.github.io/publications/): manuscripts, software and conference abstracts
+- [Presentations](https://andre-aguirre.github.io/presentations/): posters and talks
+- [Experience](https://andre-aguirre.github.io/experience/): research positions, programs, clinical experience and leadership
+- [Honors](https://andre-aguirre.github.io/honors/): awards, scholarships and competitive programs
+- [CV](https://andre-aguirre.github.io/cv/): curriculum vitae, with a PDF
+- [Contact](https://andre-aguirre.github.io/contact/)
+
+## Projects
+
+- [Astra3](https://andre-aguirre.github.io/Astra3/llms.txt): free, open-source desktop software for reproducible protein structure analysis and comparison
+- [Project BloodLine](https://andre-aguirre.github.io/project-bloodline/llms.txt): free STOP THE BLEED® bleeding control training in English and Spanish that comes to groups around San Antonio

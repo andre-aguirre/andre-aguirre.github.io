@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Authors from '../components/Authors.astro';
+import Icon from '../components/Icon.astro';
+import PositionList from '../components/PositionList.astro';
+import { person, cv } from '../data/site';
+import { education, research, programs, clinical, leadership, employment, skills } from '../data/experience';
+import { publications, statusLabel } from '../data/publications';
+import { projects } from '../data/projects';
+import { meetings } from '../data/presentations';
+import { honors, scholarships } from '../data/honors';
+
+const description =
+  'Curriculum vitae of Andre Aguirre: education at UTSA, research experience, manuscripts, software, presentations, fellowships and honors, with a PDF.';
+
+const manuscripts = publications.filter((p) => ['article', 'review', 'preprint'].includes(p.kind));
+const astra3 = projects.find((p) => p.id === 'astra3')!;
+const sortedMeetings = [...meetings].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+---
+<Base title="Curriculum Vitae" description={description} schema={{ type: 'WebPage', breadcrumb: 'Curriculum Vitae' }}>
+  <header class="page-head cv-head">
+    <h1>Curriculum vitae</h1>
+    <p class="lede">{person.name}. {person.location}. <a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <div class="cv-actions no-print">
+      <a class="button" href={cv.href} download="Andre-Aguirre-CV.pdf"><Icon name="download" />Download PDF</a>
+      <span class="meta">Updated {cv.updated}</span>
+    </div>
+  </header>
+
+  <div class="cv">
+    <section class="section" aria-labelledby="cv-edu">
+      <h2 id="cv-edu">Education</h2>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-date">{education.expected}</div>
+          <div class="row-body">
+            <h3 class="row-title">{education.school}</h3>
+            <p class="row-org">{education.degrees}, {education.location}</p>
+            <p class="meta">GPA {education.gpa}. {education.credits}. Selected coursework: {education.coursework.join('; ')}.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cv-research">
+      <h2 id="cv-research">Research experience</h2>
+      <PositionList items={research} />
+    </section>
+
+    <section class="section" aria-labelledby="cv-pubs">
+      <h2 id="cv-pubs">Publications and manuscripts</h2>
+      <ol class="citations">
+        {manuscripts.map((p) => (
+          <li><Authors list={p.authors} />. <span class="cite-title">{p.title}.</span> <span class="status">{statusLabel[p.status]}.</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="cv-software">
+      <h2 id="cv-software">Research software</h2>
+      <ul class="rows">
+        <li class="row">
+          <div class="row-date">{astra3.dates}</div>
+          <div class="row-body">
+            <h3 class="row-title">Astra3: Toolkit for Reproducible Protein Structure Analysis and Comparison</h3>
+            <p class="row-org">{astra3.role}</p>
+            <p>
+              Open-source ({astra3.license}) desktop toolkit with its own structural engine (PyMOL and UCSF ChimeraX
+              optional) that automates protein structure comparison, overlay and termini analysis, and report
+              generation from PDB data; released for macOS and Windows (Microsoft Store).
+            </p>
+            <p class="cite-links">{astra3.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cv-pres">
+      <h2 id="cv-pres">Conference presentations</h2>
+      <p class="meta">An asterisk marks the presenting author.</p>
+      <ul class="rows">
+        {sortedMeetings.map((m) => (
+          <li class="row">
+            <div class="row-date">{m.date}</div>
+            <div class="row-body">
+              <h3 class="row-title">{m.name}</h3>
+              <p class="row-org">{m.location}{m.peerReviewed ? '. Peer-reviewed' : ''}</p>
+              <ul>
+                {m.items.map((i) => (
+                  <li>
+                    <Authors list={i.authors} />. {i.title}. <span class="status">{i.format}{i.id && ` #${i.id}`}.{i.note && ` ${i.note}`}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cv-fellow">
+      <h2 id="cv-fellow">Fellowships and academic programs</h2>
+      <PositionList items={programs} />
+    </section>
+
+    <section class="section" aria-labelledby="cv-honors">
+      <h2 id="cv-honors">Honors and awards</h2>
+      <ul class="rows">
+        {honors.map((h) => (
+          <li class="row">
+            <div class="row-date">{h.date}</div>
+            <div class="row-body"><p class="row-title">{h.title}</p><p class="row-org">{h.by}{h.amount && ` (${h.amount})`}{h.note && `. ${h.note}`}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cv-sch">
+      <h2 id="cv-sch">Scholarships</h2>
+      <ul class="rows">
+        {scholarships.map((h) => (
+          <li class="row">
+            <div class="row-date">{h.date}</div>
+            <div class="row-body"><p class="row-title">{h.title}</p><p class="row-org">{h.by}{h.amount && ` (${h.amount})`}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="cv-clin">
+      <h2 id="cv-clin">Clinical experience</h2>
+      <PositionList items={clinical} />
+    </section>
+
+    <section class="section" aria-labelledby="cv-lead">
+      <h2 id="cv-lead">Leadership and service</h2>
+      <PositionList items={leadership} />
+    </section>
+
+    <section class="section" aria-labelledby="cv-emp">
+      <h2 id="cv-emp">Employment</h2>
+      <PositionList items={employment} />
+    </section>
+
+    <section class="section" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills and memberships</h2>
+      <dl class="facts skills">
+        {Object.entries(skills).map(([k, v]) => (
+          <Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .cv,
+  .cv-head {
+    max-width: 56rem;
+  }
+
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .cv .section {
+    margin-top: 3rem;
+  }
+
+  .cv .section:first-child {
+    margin-top: 0;
+  }
+
+  .cv h2 {
+    font-size: var(--step-1);
+    margin-bottom: 0.875rem;
+  }
+
+  .row-org,
+  .row-body .meta,
+  .row-body p {
+    margin: 0.125rem 0 0;
+  }
+
+  .row-body > ul > li {
+    font-size: 1.0625rem;
+  }
+
+  .skills {
+    grid-template-columns: 10.5rem minmax(0, var(--measure));
+    gap: 0.625rem 2rem;
+  }
+
+  @media (max-width: 40rem) {
+    .skills {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

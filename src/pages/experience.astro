@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PositionList from '../components/PositionList.astro';
+import { research, clinical, programs, leadership } from '../data/experience';
+
+const description =
+  'Research positions, fellowships, clinical experience and leadership of Andre Aguirre, from UT Health San Antonio to the NIH Summer Internship Program.';
+---
+<Base title="Experience" description={description} schema={{ type: 'CollectionPage', breadcrumb: 'Experience' }}>
+  <header class="page-head">
+    <h1>Experience</h1>
+    <p class="lede">Research positions, fellowships and academic programs, clinical experience, and leadership.</p>
+  </header>
+
+  <section class="section" aria-labelledby="h-research">
+    <h2 id="h-research">Research positions</h2>
+    <PositionList items={research} />
+  </section>
+
+  <section class="section" aria-labelledby="h-programs">
+    <h2 id="h-programs">Fellowships and academic programs</h2>
+    <PositionList items={programs} />
+  </section>
+
+  <section class="section" aria-labelledby="h-clinical">
+    <h2 id="h-clinical">Clinical experience</h2>
+    <PositionList items={clinical} />
+  </section>
+
+  <section class="section" aria-labelledby="h-lead">
+    <h2 id="h-lead">Leadership and service</h2>
+    <PositionList items={leadership} />
+  </section>
+</Base>
+
+<style>
+  section {
+    max-width: 56rem;
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+import { SITE_URL } from '../data/site';
+import { ids } from '../lib/schema';
+
+const description =
+  'Software and projects by Andre Aguirre: Astra3, open-source protein structure analysis software; Project BloodLine; and the UTSA Kits prototype.';
+
+// Each project gets its own node, credited to the same Person @id.
+const extra = projects.map((p) => {
+  const base: Record<string, unknown> = {
+    '@id': `${SITE_URL}/projects/#${p.id}`,
+    name: p.name,
+    description: p.summary,
+    url: p.schema!.url,
+    sameAs: p.links.filter((l) => l.url !== p.schema!.url).map((l) => l.url),
+  };
+  if (p.schema!.type === 'Organization') {
+    return { '@type': 'NGO', ...base, founder: { '@id': ids.person }, foundingDate: '2025', areaServed: 'San Antonio, Texas' };
+  }
+  return {
+    '@type': p.schema!.type,
+    ...base,
+    applicationCategory: p.schema!.category,
+    operatingSystem: p.platforms?.join(', '),
+    license: p.license === 'GPL-3.0' ? 'https://www.gnu.org/licenses/gpl-3.0.html' : undefined,
+    identifier: p.doi ? `https://doi.org/${p.doi}` : undefined,
+    author: { '@id': ids.person },
+    creator: { '@id': ids.person },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+});
+---
+<Base title="Projects" description={description} schema={{ type: 'CollectionPage', breadcrumb: 'Projects', extra }}>
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="lede">Software and other work outside the laboratory. Each project has its own site and source code.</p>
+  </header>
+
+  {projects.map((p) => (
+    <section class="section project" id={p.id} aria-labelledby={`${p.id}-h`}>
+      <div class="project-main">
+        <h2 id={`${p.id}-h`}>{p.name}</h2>
+        <p class="summary">{p.summary}</p>
+        {p.description.map((d) => <p>{d}</p>)}
+        <ul class="project-links">
+          {p.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <dl class="facts project-facts">
+        <dt>Role</dt><dd>{p.role}</dd>
+        <dt>Dates</dt><dd>{p.dates}</dd>
+        {p.license && <Fragment><dt>License</dt><dd>{p.license}</dd></Fragment>}
+        {p.platforms && <Fragment><dt>Platforms</dt><dd>{p.platforms.join(', ')}</dd></Fragment>}
+        {p.doi && <Fragment><dt>DOI</dt><dd><a href={`https://doi.org/${p.doi}`}>{p.doi}</a></dd></Fragment>}
+      </dl>
+    </section>
+  ))}
+
+  <p class="meta column outro">All of his public repositories are on <a href="https://github.com/andre-aguirre">GitHub</a>.</p>
+</Base>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) 15rem;
+    gap: 1rem 3rem;
+    align-items: start;
+    max-width: 62rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .project h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .summary {
+    font-size: 1.25rem;
+    color: var(--ink-2);
+    margin-bottom: 1rem;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+  }
+
+  .project-facts {
+    padding-top: 0.5rem;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .project-facts dd {
+    margin-bottom: 0.625rem;
+  }
+
+  .outro {
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 52rem) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+
+    .project-facts {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      padding-top: 0;
+    }
+
+    .project-facts dd {
+      margin-bottom: 0;
+    }
+  }
+</style>

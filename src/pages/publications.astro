@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import Authors from '../components/Authors.astro';
+import { publications, statusLabel, type Publication } from '../data/publications';
+
+const description =
+  'Publications by Andre Aguirre: manuscripts in preparation, the Astra3 software release, and abstracts presented at AAIC, WMIC, NIH and TARCC.';
+
+const groups: { id: string; title: string; note: string; items: Publication[] }[] = [
+  {
+    id: 'manuscripts',
+    title: 'Journal manuscripts',
+    note: 'Research and review articles, each with its current status.',
+    items: publications.filter((p) => ['article', 'review', 'preprint'].includes(p.kind)),
+  },
+  {
+    id: 'software',
+    title: 'Software',
+    note: 'Released software with a persistent identifier.',
+    items: publications.filter((p) => p.kind === 'software'),
+  },
+  {
+    id: 'abstracts',
+    title: 'Conference abstracts',
+    note: 'Abstracts accepted and presented at peer-reviewed and regional meetings. Every presentation is listed on the Presentations page.',
+    items: publications.filter((p) => p.kind === 'abstract'),
+  },
+].filter((g) => g.items.length);
+
+const kindName = { article: 'Research article', review: 'Review article', preprint: 'Preprint', software: 'Software', abstract: 'Conference abstract' };
+const searchText = (p: Publication) =>
+  [p.authors, p.title, p.venue, p.year, p.doi, statusLabel[p.status], kindName[p.kind]].filter(Boolean).join(' ').toLowerCase();
+---
+<Base title="Publications" description={description} schema={{ type: 'CollectionPage', breadcrumb: 'Publications' }}>
+  <header class="page-head">
+    <h1>Publications</h1>
+    <p class="lede">
+      Manuscripts, software and conference abstracts. Andre Aguirre’s name is in bold; an asterisk marks the
+      presenting author. Each entry states whether it is published, released, presented or in preparation.
+    </p>
+  </header>
+
+  <div class="finder no-print" hidden>
+    <label for="pub-search" class="visually-hidden">Search publications</label>
+    <input id="pub-search" type="search" placeholder="Search by title, author, meeting or year" autocomplete="off" />
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {groups.map((g) => <button type="button" data-filter={g.id} aria-pressed="false">{g.title}</button>)}
+    </div>
+    <p class="meta result-count" aria-live="polite"></p>
+  </div>
+
+  {groups.map((g) => (
+    <section class="section pub-group" id={g.id} data-group={g.id} aria-labelledby={`h-${g.id}`}>
+      <div class="section-head column">
+        <h2 id={`h-${g.id}`}>{g.title}</h2>
+        <span class="meta group-count">{g.items.length}</span>
+      </div>
+      <p class="meta column group-note">{g.note}</p>
+      <ol class="citations">
+        {g.items.map((p) => (
+          <li id={p.id} data-search={searchText(p)}>
+            <Authors list={p.authors} />. <span class="cite-title">{p.title}.</span>{' '}
+            {p.venue && <span class="cite-venue">{p.venue}; {p.year}.</span>}{' '}
+            <span class="status">{statusLabel[p.status]}{p.kind !== 'abstract' && p.kind !== 'software' ? ` (${kindName[p.kind].toLowerCase()})` : ''}.</span>
+            {(p.doi || p.pmid || p.links) && (
+              <span class="cite-links">
+                {p.doi && <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>}
+                {p.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`}>PubMed {p.pmid}</a>}
+                {p.links?.map((l) => <a href={l.url}>{l.label}</a>)}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <p class="meta column empty-note" hidden>No entries match that search.</p>
+</Base>
+
+<style>
+  .finder {
+    max-width: var(--measure);
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .finder input {
+    width: 100%;
+    padding: 0.6875rem 0.875rem;
+    font: inherit;
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    caret-color: var(--hema);
+  }
+
+  .finder input::placeholder {
+    color: var(--ink-3);
+  }
+
+  .finder input:focus-visible {
+    outline: 2px solid var(--hema);
+    outline-offset: 0;
+    border-color: var(--hema);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filters button {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .filters button:hover {
+    border-color: var(--hema);
+    color: var(--hema);
+  }
+
+  .filters button[aria-pressed='true'] {
+    background: var(--hema);
+    border-color: var(--hema);
+    color: #fff;
+  }
+
+  .result-count {
+    margin: 0;
+    min-height: 1.5em;
+  }
+
+  .pub-group .section-head {
+    margin-bottom: 0.25rem;
+    justify-content: flex-start;
+  }
+
+  .group-note {
+    margin: 0 0 1rem;
+  }
+</style>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('.finder');
+  if (finder) {
+    finder.hidden = false;
+    const input = finder.querySelector<HTMLInputElement>('#pub-search')!;
+    const buttons = Array.from(finder.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+    const count = finder.querySelector<HTMLElement>('.result-count')!;
+    const empty = document.querySelector<HTMLElement>('.empty-note')!;
+    let filter = 'all';
+
+    const update = () => {
+      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      let total = 0;
+      for (const group of groups) {
+        const inFilter = filter === 'all' || group.dataset.group === filter;
+        let visible = 0;
+        for (const item of group.querySelectorAll<HTMLElement>('[data-search]')) {
+          total++;
+          const match = inFilter && terms.every((t) => item.dataset.search!.includes(t));
+          item.hidden = !match;
+          if (match) visible++;
+        }
+        group.hidden = visible === 0;
+        const c = group.querySelector<HTMLElement>('.group-count');
+        if (c) c.textContent = String(visible);
+        shown += visible;
+      }
+      empty.hidden = shown !== 0;
+      count.textContent = terms.length || filter !== 'all' ? `Showing ${shown} of ${total}` : '';
+    };
+
+    input.addEventListener('input', update);
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        filter = b.dataset.filter!;
+        for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+        update();
+      });
+    }
+  }
+</script>

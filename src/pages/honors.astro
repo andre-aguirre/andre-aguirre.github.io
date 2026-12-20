@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import awardPhoto from '../assets/photos/distinguished-first-year-award.jpg';
+import { honors, scholarships, selections } from '../data/honors';
+
+const description =
+  'Honors and awards of Andre Aguirre, including the UTSA Distinguished First-Year Student Award, research presentation awards and competitive programs.';
+---
+<Base title="Honors and Awards" description={description} schema={{ type: 'CollectionPage', breadcrumb: 'Honors and Awards' }}>
+  <header class="page-head">
+    <h1>Honors and awards</h1>
+    <p class="lede">Research awards, academic distinctions, scholarships and competitive programs.</p>
+  </header>
+
+  <div class="honors-grid">
+    <div>
+      <section class="section first" aria-labelledby="h-awards">
+        <h2 id="h-awards">Awards and distinctions</h2>
+        <ul class="rows">
+          {honors.map((h) => (
+            <li class="row">
+              <div class="row-date">{h.date}</div>
+              <div class="row-body">
+                <p class="row-title">{h.title}</p>
+                <p class="row-org">{h.by}{h.amount && ` (${h.amount})`}</p>
+                {h.note && <p class="meta">{h.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="h-programs">
+        <h2 id="h-programs">Competitive programs and fellowships</h2>
+        <ul class="rows">
+          {selections.map((s) => (
+            <li class="row">
+              <div class="row-date">{s.date}</div>
+              <div class="row-body">
+                <p class="row-title">{s.title}</p>
+                <p class="row-org">{s.by}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="meta more-note">Details are on the <a href="/experience/#h-programs">Experience</a> page.</p>
+      </section>
+
+      <section class="section" aria-labelledby="h-sch">
+        <h2 id="h-sch">Scholarships</h2>
+        <ul class="rows">
+          {scholarships.map((h) => (
+            <li class="row">
+              <div class="row-date">{h.date}</div>
+              <div class="row-body">
+                <p class="row-title">{h.title}</p>
+                <p class="row-org">{h.by}{h.amount && ` (${h.amount})`}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <figure class="award-photo">
+      <Image
+        src={awardPhoto}
+        alt="Andre Aguirre holding the Distinguished First-Year Student plaque from the UTSA College of Sciences"
+        widths={[320, 480, 720]}
+        sizes="(min-width: 64rem) 16rem, 60vw"
+      />
+      <figcaption><b>Distinguished First-Year Student Award</b>, UTSA College of Sciences, 2026.</figcaption>
+    </figure>
+  </div>
+</Base>
+
+<style>
+  .honors-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) 16rem;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .section.first {
+    margin-top: 0;
+  }
+
+  .row-org,
+  .row-body .meta {
+    margin: 0.125rem 0 0;
+  }
+
+  .more-note {
+    margin-top: 0.75rem;
+  }
+
+  .award-photo {
+    position: sticky;
+    top: 2rem;
+  }
+
+  @media (max-width: 64rem) {
+    .honors-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .award-photo {
+      position: static;
+      max-width: 16rem;
+      order: 1;
+    }
+  }
+</style>

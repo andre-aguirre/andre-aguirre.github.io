@@ -1,0 +1,39 @@
+---
+import type { Position } from '../data/experience';
+interface Props {
+  items: Position[];
+  compact?: boolean;
+}
+const { items, compact = false } = Astro.props;
+const range = (p: Position) => (p.end ? `${p.start} – ${p.end}` : p.start);
+---
+<ul class="rows">
+  {items.map((p) => (
+    <li class="row">
+      <div class="row-date">{range(p)}</div>
+      <div class="row-body">
+        <h3 class="row-title">{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+        <p class="row-org">
+          {p.org}{p.unit && `, ${p.unit}`}{p.location && `, ${p.location}`}
+        </p>
+        {p.mentor && <p class="meta row-mentor">Mentor: {p.mentor}</p>}
+        {!compact && p.points && (
+          <ul>
+            {p.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .row-org,
+  .row-mentor {
+    margin: 0.125rem 0 0;
+  }
+
+  .row-body ul {
+    font-size: 1.0625rem;
+  }
+</style>

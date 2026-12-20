@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+
+const description = 'Accessibility statement for Andre Aguirre’s website: the standard it aims to meet, how it was tested, known limitations and how to report a problem.';
+---
+<Base title="Accessibility" description={description} schema={{ breadcrumb: 'Accessibility' }}>
+  <header class="page-head">
+    <h1>Accessibility</h1>
+    <p class="lede">This site is meant to be usable by everyone, including people who use a keyboard, a screen reader, magnification or high-contrast settings.</p>
+  </header>
+
+  <div class="column legal">
+    <h2>Standard</h2>
+    <p>
+      The site aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It is a static site
+      whose content is ordinary HTML, so it reads in full without JavaScript.
+    </p>
+
+    <h2>What the site does</h2>
+    <ul>
+      <li>Every page can be used with a keyboard alone. A “Skip to content” link is the first stop when pressing Tab, and every link and control shows a visible focus outline.</li>
+      <li>On small screens, the menu is a native disclosure control that opens with Enter or Space and closes with Escape.</li>
+      <li>Pages have one main heading and a logical heading order, landmarks for the header, navigation, main content and footer, and a page title that names the page.</li>
+      <li>Text and interface colours meet the AA contrast ratio of 4.5:1 or higher against their backgrounds.</li>
+      <li>Every photograph has a text alternative describing it; decorative icons are hidden from assistive technology.</li>
+      <li>Text can be enlarged to 200 percent and the layout reflows to a single column at narrow widths without horizontal scrolling.</li>
+      <li>The site has no animation beyond brief colour changes on hover, and these are turned off when the system asks for reduced motion.</li>
+      <li>The publication search announces how many entries match, and its filters report which one is selected.</li>
+    </ul>
+
+    <h2>Testing</h2>
+    <p>
+      The site was checked in December 2026 with keyboard-only navigation, automated checks of colour contrast, headings,
+      text alternatives and reflow at 375 pixels wide, and review in a Chromium-based browser. It has not yet been tested
+      with every screen reader.
+    </p>
+
+    <h2>Known limitations</h2>
+    <ul>
+      <li>The downloadable CV is a tagged PDF exported from Microsoft Word. The <a href="/cv/">online CV</a> gives the main information in accessible HTML.</li>
+      <li>Linked sites, such as ORCID, LinkedIn, GitHub and conference abstract books, are run by others and have their own accessibility.</li>
+    </ul>
+
+    <h2>Report a problem</h2>
+    <p>
+      If anything on the site is hard to use, or you need information in another format, email
+      <a href={`mailto:${person.emails.personal}`}>{person.emails.personal}</a> and describe the page and the problem.
+    </p>
+
+    <p class="meta">Last reviewed December 2026.</p>
+  </div>
+</Base>
+
+<style>
+  .legal h2 {
+    font-size: var(--step-1);
+    margin: 2.25rem 0 0.75rem;
+  }
+
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal ul {
+    padding-left: 1.1rem;
+  }
+
+  .legal li {
+    margin-bottom: 0.5rem;
+  }
+</style>

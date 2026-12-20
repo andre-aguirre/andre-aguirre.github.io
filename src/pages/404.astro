@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { nav } from '../data/site';
+---
+<Base title="Page not found" description="This page does not exist on Andre Aguirre’s website." noindex>
+  <header class="page-head">
+    <h1>Page not found</h1>
+    <p class="lede">There is no page at this address. It may have moved when the site was reorganized.</p>
+  </header>
+  <div class="column">
+    <p>Try one of these pages, or go back to the <a href="/">home page</a>.</p>
+    <ul>
+      {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+    </ul>
+    <p class="meta">Looking for Astra3 or Project BloodLine? Their sites are at <a href="/Astra3/">/Astra3/</a> and <a href="/project-bloodline/">/project-bloodline/</a>.</p>
+  </div>
+</Base>

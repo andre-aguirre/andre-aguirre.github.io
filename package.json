@@ -1,0 +1,21 @@
+{
+  "name": "andre-aguirre-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "images": "node scripts/prepare-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/stix-two-text": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

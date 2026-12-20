@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+
+const description = 'Terms of use for Andre Aguirre’s website: copyright, use of the photographs, the research content and medical information, and trademarks.';
+---
+<Base title="Terms of Use" description={description} schema={{ breadcrumb: 'Terms of Use' }}>
+  <header class="page-head">
+    <h1>Terms of use</h1>
+    <p class="lede">By using this site you agree to these terms. They are short because the site only publishes information.</p>
+  </header>
+
+  <div class="column legal">
+    <h2>Copyright</h2>
+    <p>
+      Text, photographs and design on this site are © 2026 Andre Aguirre unless stated otherwise. You may quote short
+      passages and link to any page with attribution. Please ask before reusing the photographs or reproducing larger
+      parts of the site.
+    </p>
+    <p>
+      Conference abstracts and posters listed here have several authors, and their copyright may also rest with the
+      authors, their institutions or the meeting organisers. Astra3 is released under the GNU General Public License,
+      version 3, as stated in its own repository.
+    </p>
+
+    <h2>Research and medical information</h2>
+    <p>
+      The research described here is academic work, much of it ongoing and not yet peer reviewed. It is provided for
+      information and does not give medical advice, diagnosis or treatment. Andre Aguirre is a student, not a licensed
+      clinician. For questions about your health, consult a qualified professional.
+    </p>
+
+    <h2>Accuracy</h2>
+    <p>
+      The site is kept accurate and current, but entries describe work in progress and may change. Statuses such as
+      “in preparation” or “presented” are given as of the date at the bottom of each page.
+    </p>
+
+    <h2>Affiliations and endorsement</h2>
+    <p>
+      Universities, institutes, laboratories and programs are named to describe Andre Aguirre’s training and work. The
+      site is personal, is not an official page of any of them, and does not speak for The University of Texas at San
+      Antonio, UT Health San Antonio, the National Institutes of Health or any other organisation.
+    </p>
+
+    <h2>Trademarks</h2>
+    <p>
+      STOP THE BLEED® is a registered trademark of the U.S. Department of Defense. Other names and logos belong to their
+      owners and are used only to identify them.
+    </p>
+
+    <h2>Links</h2>
+    <p>Linked sites are run by others. Andre Aguirre is not responsible for their content or availability.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href={`mailto:${person.emails.personal}`}>{person.emails.personal}</a>.</p>
+
+    <p class="meta">Last updated December 2026.</p>
+  </div>
+</Base>
+
+<style>
+  .legal h2 {
+    font-size: var(--step-1);
+    margin: 2.25rem 0 0.75rem;
+  }
+
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+</style>

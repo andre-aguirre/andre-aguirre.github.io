@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Authors from '../components/Authors.astro';
+import aaicPhoto from '../assets/photos/aaic-2026-poster.jpg';
+import posterPhoto from '../assets/photos/utsa-research-week-2026.jpg';
+import { meetings } from '../data/presentations';
+
+const description =
+  'Posters and talks by Andre Aguirre at AAIC, the World Molecular Imaging Congress, NIH Summer Poster Day, TARCC and meetings in San Antonio.';
+
+const sorted = [...meetings].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+const years = [...new Set(sorted.map((m) => m.sortDate.slice(0, 4)))];
+const total = sorted.reduce((n, m) => n + m.items.length, 0);
+const firstAuthor = sorted.reduce((n, m) => n + m.items.filter((i) => i.authors.startsWith('Aguirre AA')).length, 0);
+const photos: Record<string, { src: ImageMetadata; alt: string; caption: string }> = {
+  'AAIC 2026': {
+    src: aaicPhoto,
+    alt: 'Andre Aguirre beside his poster on in silico structural insights for TLR4-targeted imaging probe design at AAIC 2026 in London',
+    caption: 'Poster #2855 at AAIC 2026, London.',
+  },
+  'UTSA Undergraduate Research Week': {
+    src: posterPhoto,
+    alt: 'Andre Aguirre beside poster #29 on TLR4-targeted imaging probes at UTSA Undergraduate Research Week',
+    caption: 'Poster #29 at UTSA Undergraduate Research Week.',
+  },
+};
+---
+<Base title="Presentations" description={description} schema={{ type: 'CollectionPage', breadcrumb: 'Presentations' }}>
+  <header class="page-head">
+    <h1>Presentations</h1>
+    <p class="lede">
+      {total} posters and talks at {sorted.length} meetings, {firstAuthor} of them as first author. Andre Aguirre’s
+      name is in bold; an asterisk marks the presenting author.
+    </p>
+  </header>
+
+  {years.map((year) => (
+    <section class="section" aria-labelledby={`y-${year}`}>
+      <h2 id={`y-${year}`} class="year">{year}</h2>
+      {sorted.filter((m) => m.sortDate.startsWith(year)).map((m) => {
+        const photo = photos[m.short ?? m.name];
+        return (
+          <article class="meeting">
+            <div class="meeting-side">
+              <p class="meeting-date">{m.date}</p>
+              <p class="meeting-scope">{m.scope}{m.peerReviewed ? ', peer-reviewed' : ''}</p>
+            </div>
+            <div class="meeting-body">
+              <h3>{m.name}{m.short && <span class="short"> ({m.short.split(' ')[0]})</span>}</h3>
+              <p class="meta location">{m.location}</p>
+              <ol class="talks">
+                {m.items.map((i) => (
+                  <li>
+                    <Authors list={i.authors} />. <span class="cite-title">{i.title}.</span>{' '}
+                    <span class="cite-venue">{i.format}{i.id && ` #${i.id}`}.</span>
+                    {i.note && <span class="cite-note">{i.note}</span>}
+                    {i.links && (
+                      <span class="cite-links">{i.links.map((l) => <a href={l.url}>{l.label}</a>)}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {photo && (
+                <figure class="meeting-photo">
+                  <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 30rem, 100vw" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .year {
+    font-size: var(--step-2);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule-strong);
+    max-width: 56rem;
+  }
+
+  .meeting {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, var(--measure));
+    gap: 0.25rem 2rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    max-width: 56rem;
+  }
+
+  .meeting-side p {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .meeting-date {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums lining-nums;
+    padding-top: 0.15rem;
+  }
+
+  .meeting-scope {
+    color: var(--ink-3);
+    margin-top: 0.25rem !important;
+  }
+
+  .meeting h3 {
+    font-size: var(--step-0);
+    line-height: 1.35;
+  }
+
+  .short {
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+
+  .location {
+    margin: 0.125rem 0 0.75rem;
+  }
+
+  .talks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .talks li + li {
+    margin-top: 0.875rem;
+  }
+
+  .meeting-photo {
+    margin-top: 1.25rem;
+    max-width: 30rem;
+  }
+
+  @media (max-width: 40rem) {
+    .meeting {
+      grid-template-columns: 1fr;
+    }
+
+    .meeting-side {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .meeting-scope {
+      margin-top: 0.15rem !important;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+// Renders an author string such as "Perera WG, Aguirre AA*, Kumarapperuma SC".
+// Andre's name is set in bold; an asterisk marks the presenting author.
+interface Props {
+  list: string;
+}
+const ME = 'Aguirre AA';
+const names = Astro.props.list.split(/,\s*/);
+---
+<span class="cite-authors">{names.map((raw, i) => {
+  const presenting = raw.endsWith('*');
+  const name = presenting ? raw.slice(0, -1) : raw;
+  const sep = i < names.length - 1 ? ', ' : '';
+  return (
+    <Fragment>
+      {name === ME ? <span class="me">{name}</span> : name}
+      {presenting && <span class="presenting" title="Presenting author">*</span>}
+      {sep}
+    </Fragment>
+  );
+})}</span>
